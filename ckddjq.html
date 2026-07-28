@@ -1,0 +1,1748 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Malgun Gothic', -apple-system, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        overflow: hidden;
+    }
+
+    .header {
+        background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+        color: white;
+        padding: 40px 30px;
+        text-align: center;
+    }
+
+    .header h1 { font-size: 32px; margin-bottom: 10px; }
+    .header p { opacity: 0.9; font-size: 16px; }
+
+    .content { padding: 40px 30px; }
+    .form-section { margin-bottom: 30px; }
+    .form-group { margin-bottom: 25px; }
+
+    label {
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    input[type="number"], select {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s;
+    }
+
+    input[type="number"]:focus, select:focus {
+        outline: none;
+        border-color: #00b4d8;
+    }
+
+    input[type="number"].error {
+        border-color: #dc3545;
+        background: #fff5f5;
+        animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-8px); }
+        75% { transform: translateX(8px); }
+    }
+
+    .budget-display { font-size: 14px; color: #666; margin-top: 8px; }
+    .min-budget-hint { font-size: 13px; color: #999; margin-top: 6px; }
+
+    .error-message {
+        display: none;
+        background: #fff5f5;
+        border: 2px solid #dc3545;
+        color: #dc3545;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 10px;
+        animation: fadeInError 0.3s;
+    }
+
+    @keyframes fadeInError {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 180, 216, 0.4);
+    }
+
+    .btn-recalc {
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s;
+        white-space: nowrap;
+    }
+
+    .btn-recalc:hover { transform: translateY(-2px); }
+
+    .result-section { display: none; margin-top: 30px; animation: fadeIn 0.5s; }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-card {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 20px;
+        border-left: 5px solid #00b4d8;
+    }
+
+    .result-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .region-title { font-size: 24px; font-weight: 700; color: #333; }
+
+    .grade-badge {
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 14px;
+        color: white;
+    }
+
+    .grade-S { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+    .grade-A { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .grade-B { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .grade-C { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+    .grade-D { background: linear-gradient(135deg, #fa709a, #fee140); }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .info-item { background: white; padding: 15px; border-radius: 10px; text-align: center; }
+    .info-label { font-size: 13px; color: #999; margin-bottom: 5px; }
+    .info-value { font-size: 20px; font-weight: 700; color: #0077b6; }
+
+    .score-bar {
+        background: #e0e0e0;
+        height: 30px;
+        border-radius: 15px;
+        overflow: hidden;
+        margin: 15px 0;
+        position: relative;
+    }
+
+    .score-fill {
+        height: 100%;
+        background: linear-gradient(135deg, #00b4d8, #0077b6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        transition: width 1s ease-out;
+    }
+
+    .business-list { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
+
+    .business-card {
+        background: white;
+        border-radius: 12px;
+        padding: 18px;
+        border: 2px solid #e3f2fd;
+        transition: border-color 0.2s;
+    }
+
+    .business-card.updated { border-color: #28a745; background: #f8fff9; }
+
+    .business-card.special {
+        border-color: #ffd89b;
+        background: linear-gradient(to right, #fff9f0, white);
+    }
+
+    .business-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .business-name { font-size: 16px; font-weight: 700; color: #333; }
+
+    .special-tag {
+        background: linear-gradient(135deg, #ffd89b, #19547b);
+        color: white;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 11px;
+    }
+
+    .competitor-input-box {
+        background: #fffbf0;
+        border: 2px dashed #ffc107;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 12px 0;
+    }
+
+    .competitor-input-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #856404;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .competitor-input-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .competitor-input-row input {
+        flex: 1;
+        padding: 10px;
+        border: 2px solid #ffc107;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .competitor-input-row input:focus {
+        outline: none;
+        border-color: #ff9800;
+    }
+
+    .competitor-hint {
+        font-size: 11px;
+        color: #999;
+        margin-top: 6px;
+        line-height: 1.5;
+    }
+
+    .default-badge {
+        display: inline-block;
+        background: #e9ecef;
+        color: #666;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 10px;
+        margin-left: 6px;
+    }
+
+    .actual-badge {
+        display: inline-block;
+        background: #d4edda;
+        color: #28a745;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 10px;
+        margin-left: 6px;
+        font-weight: 700;
+    }
+
+    .calc-detail {
+        font-size: 12px;
+        color: #888;
+        background: #f5f5f5;
+        padding: 8px 12px;
+        border-radius: 6px;
+        margin: 8px 0;
+        line-height: 1.5;
+    }
+
+    .profit-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .profit-item { text-align: center; padding: 10px; background: #f8f9fa; border-radius: 8px; }
+    .profit-label { font-size: 11px; color: #999; margin-bottom: 4px; }
+    .profit-value { font-size: 15px; font-weight: 700; }
+    .profit-value.revenue { color: #0077b6; }
+    .profit-value.cost { color: #dc3545; }
+    .profit-value.net { color: #28a745; }
+    .profit-value.net.negative { color: #dc3545; }
+
+    .roi-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 8px;
+    }
+
+    .roi-high { background: #d4edda; color: #28a745; }
+    .roi-mid { background: #fff3cd; color: #856404; }
+    .roi-low { background: #f8d7da; color: #dc3545; }
+
+    .advice-box {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        line-height: 1.6;
+    }
+
+    .advice-box.positive { background: #d4edda; border-left-color: #28a745; }
+
+    .region-feature {
+        background: #e7f3ff;
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin-top: 15px;
+        font-size: 15px;
+        color: #0056b3;
+    }
+
+    .loading { display: none; text-align: center; padding: 40px; }
+
+    .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #00b4d8;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .section-title { font-size: 18px; font-weight: 700; color: #333; margin: 20px 0 10px 0; }
+
+    .guide-box {
+        background: #e7f3ff;
+        border-radius: 10px;
+        padding: 15px 20px;
+        margin: 15px 0;
+        font-size: 13px;
+        color: #0056b3;
+        line-height: 1.7;
+    }
+
+    .guide-box a { color: #0077b6; font-weight: 700; }
+
+    .disclaimer {
+        font-size: 12px;
+        color: #999;
+        text-align: center;
+        margin-top: 15px;
+        padding: 10px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        line-height: 1.6;
+    }
+
+    .methodology-box {
+        background: #f0f7ff;
+        border: 1px solid #b3d9ff;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 15px;
+        font-size: 13px;
+        color: #444;
+        line-height: 1.7;
+    }
+
+    .methodology-box strong { color: #0077b6; }
+
+    @media (max-width: 600px) {
+        .header h1 { font-size: 24px; }
+        .content { padding: 20px 15px; }
+        .result-header { flex-direction: column; align-items: flex-start; }
+        .profit-grid { grid-template-columns: 1fr; }
+        .competitor-input-row { flex-direction: column; align-items: stretch; }
+    }
+
+
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제주 창업 내비게이터</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Malgun Gothic', -apple-system, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        overflow: hidden;
+    }
+
+    .header {
+        background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+        color: white;
+        padding: 40px 30px;
+        text-align: center;
+    }
+
+    .header h1 { font-size: 32px; margin-bottom: 10px; }
+    .header p { opacity: 0.9; font-size: 16px; }
+
+    .content { padding: 40px 30px; }
+    .form-section { margin-bottom: 30px; }
+    .form-group { margin-bottom: 25px; }
+
+    label {
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    input[type="number"], select {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s;
+    }
+
+    input[type="number"]:focus, select:focus {
+        outline: none;
+        border-color: #00b4d8;
+    }
+
+    input[type="number"].error {
+        border-color: #dc3545;
+        background: #fff5f5;
+        animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-8px); }
+        75% { transform: translateX(8px); }
+    }
+
+    .budget-display { font-size: 14px; color: #666; margin-top: 8px; }
+    .min-budget-hint { font-size: 13px; color: #999; margin-top: 6px; }
+
+    .error-message {
+        display: none;
+        background: #fff5f5;
+        border: 2px solid #dc3545;
+        color: #dc3545;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 10px;
+        animation: fadeInError 0.3s;
+    }
+
+    @keyframes fadeInError {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 180, 216, 0.4);
+    }
+
+    .btn-recalc {
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s;
+        white-space: nowrap;
+    }
+
+    .btn-recalc:hover { transform: translateY(-2px); }
+
+    .result-section { display: none; margin-top: 30px; animation: fadeIn 0.5s; }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-card {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 20px;
+        border-left: 5px solid #00b4d8;
+    }
+
+    .result-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .region-title { font-size: 24px; font-weight: 700; color: #333; }
+
+    .grade-badge {
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 14px;
+        color: white;
+    }
+
+    .grade-S { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+    .grade-A { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .grade-B { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .grade-C { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+    .grade-D { background: linear-gradient(135deg, #fa709a, #fee140); }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .info-item { background: white; padding: 15px; border-radius: 10px; text-align: center; }
+    .info-label { font-size: 13px; color: #999; margin-bottom: 5px; }
+    .info-value { font-size: 20px; font-weight: 700; color: #0077b6; }
+
+    .score-bar {
+        background: #e0e0e0;
+        height: 30px;
+        border-radius: 15px;
+        overflow: hidden;
+        margin: 15px 0;
+        position: relative;
+    }
+
+    .score-fill {
+        height: 100%;
+        background: linear-gradient(135deg, #00b4d8, #0077b6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        transition: width 1s ease-out;
+    }
+
+    .business-list { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
+
+    .business-card {
+        background: white;
+        border-radius: 12px;
+        padding: 18px;
+        border: 2px solid #e3f2fd;
+        transition: border-color 0.2s;
+    }
+
+    .business-card.updated { border-color: #28a745; background: #f8fff9; }
+
+    .business-card.special {
+        border-color: #ffd89b;
+        background: linear-gradient(to right, #fff9f0, white);
+    }
+
+    .business-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .business-name { font-size: 16px; font-weight: 700; color: #333; }
+
+    .special-tag {
+        background: linear-gradient(135deg, #ffd89b, #19547b);
+        color: white;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 11px;
+    }
+
+    .competitor-input-box {
+        background: #fffbf0;
+        border: 2px dashed #ffc107;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 12px 0;
+    }
+
+    .competitor-input-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #856404;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .competitor-input-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .competitor-input-row input {
+        flex: 1;
+        padding: 10px;
+        border: 2px solid #ffc107;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .competitor-input-row input:focus {
+        outline: none;
+        border-color: #ff9800;
+    }
+
+    .competitor-hint {
+        font-size: 11px;
+        color: #999;
+        margin-top: 6px;
+        line-height: 1.5;
+    }
+
+    .default-badge {
+        display: inline-block;
+        background: #e9ecef;
+        color: #666;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 10px;
+        margin-left: 6px;
+    }
+
+    .actual-badge {
+        display: inline-block;
+        background: #d4edda;
+        color: #28a745;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 10px;
+        margin-left: 6px;
+        font-weight: 700;
+    }
+
+    .calc-detail {
+        font-size: 12px;
+        color: #888;
+        background: #f5f5f5;
+        padding: 8px 12px;
+        border-radius: 6px;
+        margin: 8px 0;
+        line-height: 1.5;
+    }
+
+    .profit-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .profit-item { text-align: center; padding: 10px; background: #f8f9fa; border-radius: 8px; }
+    .profit-label { font-size: 11px; color: #999; margin-bottom: 4px; }
+    .profit-value { font-size: 15px; font-weight: 700; }
+    .profit-value.revenue { color: #0077b6; }
+    .profit-value.cost { color: #dc3545; }
+    .profit-value.net { color: #28a745; }
+    .profit-value.net.negative { color: #dc3545; }
+
+    .roi-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 8px;
+    }
+
+    .roi-high { background: #d4edda; color: #28a745; }
+    .roi-mid { background: #fff3cd; color: #856404; }
+    .roi-low { background: #f8d7da; color: #dc3545; }
+
+    .advice-box {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        line-height: 1.6;
+    }
+
+    .advice-box.positive { background: #d4edda; border-left-color: #28a745; }
+
+    .region-feature {
+        background: #e7f3ff;
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin-top: 15px;
+        font-size: 15px;
+        color: #0056b3;
+    }
+
+    .loading { display: none; text-align: center; padding: 40px; }
+
+    .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #00b4d8;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .section-title { font-size: 18px; font-weight: 700; color: #333; margin: 20px 0 10px 0; }
+
+    .guide-box {
+        background: #e7f3ff;
+        border-radius: 10px;
+        padding: 15px 20px;
+        margin: 15px 0;
+        font-size: 13px;
+        color: #0056b3;
+        line-height: 1.7;
+    }
+
+    .guide-box a { color: #0077b6; font-weight: 700; }
+
+    .disclaimer {
+        font-size: 12px;
+        color: #999;
+        text-align: center;
+        margin-top: 15px;
+        padding: 10px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        line-height: 1.6;
+    }
+
+    .methodology-box {
+        background: #f0f7ff;
+        border: 1px solid #b3d9ff;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 15px;
+        font-size: 13px;
+        color: #444;
+        line-height: 1.7;
+    }
+
+    .methodology-box strong { color: #0077b6; }
+
+    @media (max-width: 600px) {
+        .header h1 { font-size: 24px; }
+        .content { padding: 20px 15px; }
+        .result-header { flex-direction: column; align-items: flex-start; }
+        .profit-grid { grid-template-columns: 1fr; }
+        .competitor-input-row { flex-direction: column; align-items: stretch; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🍊 제주 창업 내비게이터</h1>
+        <p>당신의 자금과 지역에 딱 맞는 창업 아이템을 추천해드립니다</p>
+    </div>
+
+    <div class="content">
+        <div class="form-section">
+            <div class="form-group">
+                <label for="budget">💰 초기 창업 자금</label>
+                <input type="number" id="budget" placeholder="예: 50000000" min="0" step="1000000">
+                <div class="min-budget-hint">📌 최소 창업 자금: 2,000만원 이상 입력해주세요</div>
+                <div class="budget-display" id="budgetDisplay"></div>
+                <div class="error-message" id="budgetError">
+                    ⚠️ 창업 자금은 최소 2,000만원 이상이어야 합니다. 다시 입력해주세요.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="region">📍 창업 희망 지역 (읍/면/동)</label>
+                <select id="region">
+                    <option value="">지역을 선택하세요</option>
+                    <option value="추자면">추자면</option>
+                    <option value="우도면">우도면</option>
+                    <option value="성산읍">성산읍</option>
+                    <option value="남원읍">남원읍</option>
+                    <option value="표선면">표선면</option>
+                    <option value="서귀포시 동지역">서귀포시 동지역</option>
+                    <option value="안덕면">안덕면</option>
+                    <option value="대정읍">대정읍</option>
+                    <option value="한경면">한경면</option>
+                    <option value="한림읍">한림읍</option>
+                    <option value="애월읍">애월읍</option>
+                    <option value="제주시 동지역">제주시 동지역</option>
+                    <option value="조천읍">조천읍</option>
+                    <option value="구좌읍">구좌읍</option>
+                </select>
+            </div>
+
+            <button class="btn-submit" onclick="analyzeStartup()">🔍 창업 분석 시작하기</button>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>제주 지역 데이터를 분석하고 있습니다...</p>
+        </div>
+
+        <div class="result-section" id="resultSection"></div>
+    </div>
+</div>
+
+<script>
+const MIN_BUDGET = 20000000;
+
+const populationData = {
+    "추자면": 1930, "우도면": 5149, "성산읍": 32548, "남원읍": 32585,
+    "표선면": 26852, "서귀포시 동지역": 26852, "안덕면": 53883, "대정읍": 36045,
+    "한경면": 22186, "한림읍": 42194, "애월읍": 86958, "제주시 동지역": 90889,
+    "조천읍": 65777, "구좌읍": 41912
+};
+
+const budgetCategories = {
+    "중소자본": { range: [20000000, 80000000], businessTypes: ["일반 카페", "분식점", "편의점(소형)", "네일샵/미용실", "게스트하우스(소형)", "감성 소품샵"] },
+    "중자본": { range: [80000000, 150000000], businessTypes: ["음식점(중형)", "카페(대형/특색)", "펜션", "편의점(대형)", "체험형 관광업"] },
+    "대자본": { range: [150000000, Infinity], businessTypes: ["리조트/호텔", "대형 레스토랑", "프랜차이즈 본점", "복합문화공간", "대형 관광단지 연계 사업"] }
+};
+
+const regionCharacteristics = {
+    "추자면": {feature: "어촌, 낚시 관광 특화지역", business: ["낚시용품점", "해산물 식당", "민박"]},
+    "우도면": {feature: "관광섬, 계절성이 강한 지역", business: ["렌트카/자전거대여", "카페", "기념품샵"]},
+    "성산읍": {feature: "성산일출봉 인접 관광지", business: ["카페", "기념품샵", "게스트하우스"]},
+    "남원읍": {feature: "귤 농업 중심, 조용한 주거지역", business: ["로컬푸드카페", "농산물직판장"]},
+    "표선면": {feature: "해변 인접, 가족단위 관광지", business: ["해변카페", "펜션", "물놀이용품점"]},
+    "서귀포시 동지역": {feature: "도심 지역, 관광+주거 혼합", business: ["일반음식점", "카페", "숙박업"]},
+    "안덕면": {feature: "감성 카페거리 밀집지역", business: ["감성카페", "포토존 사업", "베이커리"]},
+    "대정읍": {feature: "농업+산업단지 지역", business: ["일반식당", "생활편의업종"]},
+    "한경면": {feature: "해안관광+풍력단지", business: ["카페", "체험관광업"]},
+    "한림읍": {feature: "해양관광+농업 지역", business: ["해산물식당", "카페"]},
+    "애월읍": {feature: "인기 카페거리, MZ세대 관광 핫플레이스", business: ["감성카페", "브런치카페", "소품샵"]},
+    "제주시 동지역": {feature: "제주 최대 상권, 원도심 지역", business: ["프랜차이즈", "일반음식점", "쇼핑몰"]},
+    "조천읍": {feature: "주거+관광 혼재 지역", business: ["카페", "일반음식점"]},
+    "구좌읍": {feature: "당근마을로 유명, 해변카페 밀집", business: ["카페", "농산물가공품점"]}
+};
+
+const businessProfitProfile = {
+    "일반 카페": { conversionRate: 0.15, avgSpend: 7000, costRatio: 0.42, monthlyFixedCost: 4500000 },
+    "분식점": { conversionRate: 0.18, avgSpend: 9000, costRatio: 0.48, monthlyFixedCost: 4000000 },
+    "편의점(소형)": { conversionRate: 0.25, avgSpend: 8500, costRatio: 0.65, monthlyFixedCost: 5000000 },
+    "네일샵/미용실": { conversionRate: 0.08, avgSpend: 35000, costRatio: 0.38, monthlyFixedCost: 4200000 },
+    "게스트하우스(소형)": { conversionRate: 0.10, avgSpend: 45000, costRatio: 0.40, monthlyFixedCost: 5500000 },
+    "감성 소품샵": { conversionRate: 0.10, avgSpend: 20000, costRatio: 0.45, monthlyFixedCost: 3800000 },
+    "음식점(중형)": { conversionRate: 0.15, avgSpend: 22000, costRatio: 0.50, monthlyFixedCost: 8000000 },
+    "카페(대형/특색)": { conversionRate: 0.20, avgSpend: 9000, costRatio: 0.44, monthlyFixedCost: 9000000 },
+    "펜션": { conversionRate: 0.12, avgSpend: 150000, costRatio: 0.35, monthlyFixedCost: 7500000 },
+    "편의점(대형)": { conversionRate: 0.30, avgSpend: 10000, costRatio: 0.68, monthlyFixedCost: 9500000 },
+    "체험형 관광업": { conversionRate: 0.10, avgSpend: 40000, costRatio: 0.40, monthlyFixedCost: 8500000 },
+    "리조트/호텔": { conversionRate: 0.15, avgSpend: 220000, costRatio: 0.45, monthlyFixedCost: 35000000 },
+    "대형 레스토랑": { conversionRate: 0.15, avgSpend: 35000, costRatio: 0.52, monthlyFixedCost: 25000000 },
+    "프랜차이즈 본점": { conversionRate: 0.20, avgSpend: 12000, costRatio: 0.55, monthlyFixedCost: 22000000 },
+    "복합문화공간": { conversionRate: 0.15, avgSpend: 25000, costRatio: 0.48, monthlyFixedCost: 28000000 },
+    "대형 관광단지 연계 사업": { conversionRate: 0.12, avgSpend: 50000, costRatio: 0.42, monthlyFixedCost: 30000000 },
+    "낚시용품점": { conversionRate: 0.15, avgSpend: 25000, costRatio: 0.55, monthlyFixedCost: 3000000 },
+    "해산물 식당": { conversionRate: 0.15, avgSpend: 28000, costRatio: 0.50, monthlyFixedCost: 5000000 },
+    "민박": { conversionRate: 0.10, avgSpend: 60000, costRatio: 0.35, monthlyFixedCost: 2500000 },
+    "렌트카/자전거대여": { conversionRate: 0.12, avgSpend: 30000, costRatio: 0.30, monthlyFixedCost: 4000000 },
+    "기념품샵": { conversionRate: 0.15, avgSpend: 15000, costRatio: 0.48, monthlyFixedCost: 3500000 },
+    "로컬푸드카페": { conversionRate: 0.15, avgSpend: 8000, costRatio: 0.42, monthlyFixedCost: 4000000 },
+    "해변카페": { conversionRate: 0.18, avgSpend: 8500, costRatio: 0.40, monthlyFixedCost: 5500000 },
+    "물놀이용품점": { conversionRate: 0.10, avgSpend: 18000, costRatio: 0.50, monthlyFixedCost: 3200000 },
+    "일반음식점": { conversionRate: 0.15, avgSpend: 15000, costRatio: 0.50, monthlyFixedCost: 5500000 },
+    "숙박업": { conversionRate: 0.10, avgSpend: 80000, costRatio: 0.38, monthlyFixedCost: 6500000 },
+    "감성카페": { conversionRate: 0.18, avgSpend: 8000, costRatio: 0.42, monthlyFixedCost: 5800000 },
+    "포토존 사업": { conversionRate: 0.10, avgSpend: 10000, costRatio: 0.30, monthlyFixedCost: 2800000 },
+    "베이커리": { conversionRate: 0.15, avgSpend: 12000, costRatio: 0.45, monthlyFixedCost: 4800000 },
+    "생활편의업종": { conversionRate: 0.15, avgSpend: 10000, costRatio: 0.48, monthlyFixedCost: 3500000 },
+    "체험관광업": { conversionRate: 0.10, avgSpend: 35000, costRatio: 0.40, monthlyFixedCost: 6000000 },
+    "브런치카페": { conversionRate: 0.16, avgSpend: 16000, costRatio: 0.44, monthlyFixedCost: 6200000 },
+    "소품샵": { conversionRate: 0.10, avgSpend: 18000, costRatio: 0.42, monthlyFixedCost: 4000000 },
+    "프랜차이즈": { conversionRate: 0.18, avgSpend: 11000, costRatio: 0.55, monthlyFixedCost: 12000000 },
+    "쇼핑몰": { conversionRate: 0.15, avgSpend: 30000, costRatio: 0.50, monthlyFixedCost: 15000000 },
+    "농산물가공품점": { conversionRate: 0.10, avgSpend: 20000, costRatio: 0.48, monthlyFixedCost: 3200000 }
+};
+
+// 사용자가 입력하지 않았을 때 사용할 "참고용" 기본 추정치 (입력 유도용, 실제 계산엔 사용자 입력값 우선)
+const defaultCompetitionEstimate = {
+    "일반 카페": 40, "분식점": 25, "편의점(소형)": 15, "네일샵/미용실": 20,
+    "게스트하우스(소형)": 30, "감성 소품샵": 15, "음식점(중형)": 20,
+    "카페(대형/특색)": 15, "펜션": 25, "편의점(대형)": 10, "체험형 관광업": 8,
+    "리조트/호텔": 5, "대형 레스토랑": 8, "프랜차이즈 본점": 12,
+    "복합문화공간": 3, "대형 관광단지 연계 사업": 3, "낚시용품점": 5,
+    "해산물 식당": 15, "민박": 20, "렌트카/자전거대여": 10, "기념품샵": 15,
+    "로컬푸드카페": 8, "해변카페": 20, "물놀이용품점": 6, "일반음식점": 30,
+    "숙박업": 15, "감성카페": 25, "포토존 사업": 5, "베이커리": 12,
+    "생활편의업종": 15, "체험관광업": 8, "브런치카페": 15, "소품샵": 12,
+    "프랜차이즈": 15, "쇼핑몰": 5, "농산물가공품점": 8
+};
+
+const defaultProfile = { conversionRate: 0.12, avgSpend: 12000, costRatio: 0.45, monthlyFixedCost: 4000000 };
+const defaultCompetitorFallback = 15;
+const ACTIVE_POPULATION_RATIO = 0.4;
+
+// 현재 분석 상태를 저장하는 전역 변수 (재계산 시 사용)
+let currentAnalysis = null;
+
+const budgetInput = document.getElementById('budget');
+const budgetError = document.getElementById('budgetError');
+
+budgetInput.addEventListener('input', function(e) {
+    const value = parseInt(e.target.value) || 0;
+    const display = document.getElementById('budgetDisplay');
+    
+    if (value > 0) {
+        display.textContent = `= ${value.toLocaleString()}원 (${(value/10000).toLocaleString()}만원)`;
+    } else {
+        display.textContent = '';
+    }
+    
+    if (value > 0 && value < MIN_BUDGET) {
+        budgetInput.classList.add('error');
+        budgetError.style.display = 'block';
+    } else {
+        budgetInput.classList.remove('error');
+        budgetError.style.display = 'none';
+    }
+});
+
+function getPopulationGrade(region) {
+    const values = Object.values(populationData);
+    const maxVal = Math.max(...values);
+    const minVal = Math.min(...values);
+    const pop = populationData[region];
+    const ratio = (pop - minVal) / (maxVal - minVal);
+    
+    if (ratio >= 0.8) return {grade: "S", desc: "초대형 상권 (대형 프랜차이즈 유리)"};
+    if (ratio >= 0.6) return {grade: "A", desc: "대형 상권 (중대형 매장 추천)"};
+    if (ratio >= 0.4) return {grade: "B", desc: "중형 상권 (일반 매장 적합)"};
+    if (ratio >= 0.2) return {grade: "C", desc: "소형 상권 (소규모 창업 적합)"};
+    return {grade: "D", desc: "관광/특수 상권 (계절/타겟 특화 필요)"};
+}
+
+function getBudgetCategory(amount) {
+    for (const [category, info] of Object.entries(budgetCategories)) {
+        const [min, max] = info.range;
+        if (amount >= min && amount < max) return {category, businessTypes: info.businessTypes};
+    }
+    return {category: "대자본", businessTypes: budgetCategories["대자본"].businessTypes};
+}
+
+function calculateMatchScore(budgetCat, popGrade) {
+    const budgetScore = {"중소자본": 2, "중자본": 3, "대자본": 4};
+    const gradeScore = {"D": 1, "C": 2, "B": 3, "A": 4, "S": 5};
+    const bScore = budgetScore[budgetCat] || 1;
+    const gScore = gradeScore[popGrade] || 1;
+    const diff = Math.abs(bScore - gScore);
+    return Math.max(100 - (diff * 15), 40);
+}
+
+// competitorCount를 매개변수로 받아서 계산 (사용자 입력값 우선)
+function calculateProfit(businessName, population, budgetCat, competitorCount) {
+    const profile = businessProfitProfile[businessName] || defaultProfile;
+    
+    const activePopulation = population * ACTIVE_POPULATION_RATIO;
+    const myMarketShare = activePopulation / competitorCount;
+    const dailyVisitors = myMarketShare * profile.conversionRate;
+    
+    const dailyRevenue = dailyVisitors * profile.avgSpend;
+    const monthlyRevenue = dailyRevenue * 30 * 1.1;
+    const variableCost = monthlyRevenue * profile.costRatio;
+    const budgetMultiplier = {"중소자본": 1.0, "중자본": 1.3, "대자본": 1.8};
+    const fixedCost = profile.monthlyFixedCost * (budgetMultiplier[budgetCat] || 1.0);
+    const monthlyNetProfit = monthlyRevenue - variableCost - fixedCost;
+    const yearlyNetProfit = monthlyNetProfit * 12;
+    
+    return {
+        activePopulation: Math.round(activePopulation),
+        competitorCount,
+        myMarketShare: Math.round(myMarketShare),
+        dailyVisitors: Math.round(dailyVisitors),
+        monthlyRevenue: Math.round(monthlyRevenue),
+        monthlyCost: Math.round(variableCost + fixedCost),
+        monthlyNetProfit: Math.round(monthlyNetProfit),
+        yearlyNetProfit: Math.round(yearlyNetProfit)
+    };
+}
+
+function getROIGrade(monthlyNetProfit, budget) {
+    if (monthlyNetProfit <= 0) return { level: 'low', text: '⚠️ 적자 위험 (수익성 재검토 필요)' };
+    const monthsToBreakEven = budget / monthlyNetProfit;
+    if (monthsToBreakEven <= 18) return { level: 'high', text: `✅ 우수 (회수 약 ${Math.round(monthsToBreakEven)}개월)` };
+    if (monthsToBreakEven <= 36) return { level: 'mid', text: `⭐ 양호 (회수 약 ${Math.round(monthsToBreakEven)}개월)` };
+    return { level: 'low', text: `⚠️ 장기 (회수 ${Math.round(monthsToBreakEven)}개월 이상)` };
+}
+
+function mergeRecommendations(budgetBusiness, localBusiness) {
+    const merged = [];
+    localBusiness.forEach(biz => merged.push({name: biz, type: 'special'}));
+    budgetBusiness.slice(0, 3).forEach(biz => {
+        if (!merged.find(m => m.name === biz)) merged.push({name: biz, type: 'normal'});
+    });
+    return merged.slice(0, 6);
+}
+
+function generateAdvice(budgetCat, popGrade, region) {
+    if ((popGrade === "S" || popGrade === "A") && budgetCat === "중소자본") {
+        return { type: 'warning', text: `⚠️ ${region}은 대형 상권이나 자금 규모가 작아 임대료 부담이 클 수 있습니다. → 소규모 특화매장이나 무인매장, 공유오피스 창업을 고려해보세요.` };
+    } else if ((popGrade === "D" || popGrade === "C") && (budgetCat === "중자본" || budgetCat === "대자본")) {
+        return { type: 'warning', text: `⚠️ ${region}은 유동인구가 적어 대규모 투자 대비 회수가 느릴 수 있습니다. → 관광 특화 사업이나 온라인 연계 사업을 고려해보세요.` };
+    } else {
+        return { type: 'positive', text: `✅ ${region}의 상권 규모와 투자 자금이 적절히 매칭됩니다. 추천 업종을 참고하여 창업을 진행해보세요!` };
+    }
+}
+
+function analyzeStartup() {
+    const budgetValue = document.getElementById('budget').value;
+    const budget = parseInt(budgetValue);
+    const region = document.getElementById('region').value;
+    
+    if (!budgetValue || budget <= 0) {
+        alert('창업 자금을 입력해주세요!');
+        budgetInput.focus();
+        return;
+    }
+    
+    if (budget < MIN_BUDGET) {
+        budgetInput.classList.add('error');
+        budgetError.style.display = 'block';
+        alert(`⚠️ 창업 자금은 최소 2,000만원 이상이어야 합니다.\n현재 입력하신 금액: ${budget.toLocaleString()}원\n\n다시 입력해주세요.`);
+        budgetInput.value = '';
+        budgetInput.focus();
+        document.getElementById('budgetDisplay').textContent = '';
+        return;
+    }
+    
+    budgetInput.classList.remove('error');
+    budgetError.style.display = 'none';
+    
+    if (!region) {
+        alert('창업 희망 지역을 선택해주세요!');
+        return;
+    }
+    
+    document.getElementById('loading').style.display = 'block';
+    document.getElementById('resultSection').style.display = 'none';
+    
+    setTimeout(() => {
+        const { category: budgetCat, businessTypes } = getBudgetCategory(budget);
+        const { grade: popGrade, desc: popDesc } = getPopulationGrade(region);
+        const popCount = populationData[region];
+        const regionInfo = regionCharacteristics[region];
+        const score = calculateMatchScore(budgetCat, popGrade);
+        const recommendations = mergeRecommendations(businessTypes, regionInfo.business);
+        const advice = generateAdvice(budgetCat, popGrade, region);
+        
+        // 각 업종에 대해 기본 추정치로 초기 계산 (사용자가 입력 전까지)
+        const recommendationsWithProfit = recommendations.map(item => {
+            const defaultCompetitors = defaultCompetitionEstimate[item.name] || defaultCompetitorFallback;
+            const profit = calculateProfit(item.name, popCount, budgetCat, defaultCompetitors);
+            const roi = getROIGrade(profit.monthlyNetProfit, budget);
+            return { ...item, profit, roi, isUserInput: false, competitorCount: defaultCompetitors };
+        });
+        
+        // 전역 상태 저장 (재계산 시 사용)
+        currentAnalysis = {
+            region, popCount, popGrade, popDesc, budget, budgetCat,
+            score, regionInfo, recommendations: recommendationsWithProfit, advice
+        };
+        
+        renderResult(currentAnalysis);
+        
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('resultSection').style.display = 'block';
+    }, 800);
+}
+
+// 특정 업종의 경쟁점포 수를 사용자 입력값으로 재계산
+function recalculateWithUserInput(index) {
+    const inputEl = document.getElementById(`competitorInput_${index}`);
+    const userValue = parseInt(inputEl.value);
+    
+    if (!userValue || userValue <= 0) {
+        alert('실제 확인하신 경쟁점포 수를 1개 이상 입력해주세요!');
+        inputEl.focus();
+        return;
+    }
+    
+    const item = currentAnalysis.recommendations[index];
+    const newProfit = calculateProfit(item.name, currentAnalysis.popCount, currentAnalysis.budgetCat, userValue);
+    const newRoi = getROIGrade(newProfit.monthlyNetProfit, currentAnalysis.budget);
+    
+    currentAnalysis.recommendations[index] = {
+        ...item,
+        profit: newProfit,
+        roi: newRoi,
+        isUserInput: true,
+        competitorCount: userValue
+    };
+    
+    renderResult(currentAnalysis);
+    
+    // 재계산된 카드로 스크롤 이동
+    setTimeout(() => {
+        const card = document.getElementById(`businessCard_${index}`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 100);
+}
+
+function renderResult(data) {
+    const html = `
+        <div class="result-card">
+            <div class="result-header">
+                <div class="region-title">📍 ${data.region}</div>
+                <div class="grade-badge grade-${data.popGrade}">${data.popGrade}급 상권</div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">지역 인구</div>
+                    <div class="info-value">${data.popCount.toLocaleString()}명</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">투자 자금</div>
+                    <div class="info-value">${(data.budget/10000).toLocaleString()}만원</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">자금 규모</div>
+                    <div class="info-value">${data.budgetCat}</div>
+                </div>
+            </div>
+
+            <div class="section-title">📊 지역-자금 적합도 점수</div>
+            <div class="score-bar">
+                <div class="score-fill" style="width: ${data.score}%">${data.score}점</div>
+            </div>
+
+            <div class="region-feature">
+                🏞️ <strong>지역 특징:</strong> ${data.regionInfo.feature}
+            </div>
+
+            <div class="guide-box">
+                💡 <strong>정확한 분석을 위한 팁:</strong> 각 업종 카드 하단의 입력란에 
+                <a href="https://map.naver.com" target="_blank">네이버 지도</a> 또는 
+                <a href="https://map.kakao.com" target="_blank">카카오맵</a>에서 
+                "${data.region} + 업종명"으로 검색하여 실제 확인한 경쟁점포 수를 입력하시면 훨씬 정확한 수익을 예측할 수 있습니다!
+            </div>
+
+            <div class="section-title">💼 추천 창업 업종 & 예상 수익</div>
+            <div class="business-list">
+                ${data.recommendations.map((item, index) => `
+                    <div class="business-card ${item.type} ${item.isUserInput ? 'updated' : ''}" id="businessCard_${index}">
+                        <div class="business-header">
+                            <div class="business-name">${item.name}</div>
+                            <div>
+                                ${item.type === 'special' ? '<span class="special-tag">⭐ 지역특화</span>' : ''}
+                                ${item.isUserInput ? '<span class="actual-badge">✓ 실제 데이터 반영</span>' : '<span class="default-badge">추정치 사용중</span>'}
+                            </div>
+                        </div>
+                        
+                        <div class="calc-detail">
+                            🧮 지역 활동인구 ${item.profit.activePopulation.toLocaleString()}명 ÷ 경쟁점포 ${item.profit.competitorCount}곳 
+                            = 상권 몫 ${item.profit.myMarketShare.toLocaleString()}명 → 일일 방문객 <strong>${item.profit.dailyVisitors.toLocaleString()}명</strong>
+                        </div>
+
+                        <div class="competitor-input-box">
+                            <div class="competitor-input-label">
+                                🏪 이 지역의 실제 "${item.name}" 경쟁점포 수를 알고 계신가요?
+                            </div>
+                            <div class="competitor-input-row">
+                                <input type="number" id="competitorInput_${index}" placeholder="예: 12 (개수 입력)" min="1">
+                                <button class="btn-recalc" onclick="recalculateWithUserInput(${index})">🔄 재계산</button>
+                            </div>
+                            <div class="competitor-hint">
+                                📌 네이버지도/카카오맵에서 "${data.region} ${item.name}" 검색 후 실제 매장 수를 확인해 입력하세요.
+                                입력하지 않으면 일반적인 추정치(${item.competitorCount}개)로 계산됩니다.
+                            </div>
+                        </div>
+
+                        <div class="profit-grid">
+                            <div class="profit-item">
+                                <div class="profit-label">월 예상 매출</div>
+                                <div class="profit-value revenue">${(item.profit.monthlyRevenue/10000).toLocaleString()}만원</div>
+                            </div>
+                            <div class="profit-item">
+                                <div class="profit-label">월 예상 비용</div>
+                                <div class="profit-value cost">${(item.profit.monthlyCost/10000).toLocaleString()}만원</div>
+                            </div>
+                            <div class="profit-item">
+                                <div class="profit-label">월 순수익</div>
+                                <div class="profit-value net ${item.profit.monthlyNetProfit < 0 ? 'negative' : ''}">${(item.profit.monthlyNetProfit/10000).toLocaleString()}만원</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 10px; font-size: 13px; color: #666;">
+                            연 예상 순수익: <strong style="color:${item.profit.yearlyNetProfit >= 0 ? '#28a745' : '#dc3545'};">${(item.profit.yearlyNetProfit/10000).toLocaleString()}만원</strong>
+                        </div>
+                        <div class="roi-badge roi-${item.roi.level}">${item.roi.text}</div>
+                    </div>
+                `).join('')}
+            </div>
+
+            <div class="advice-box ${data.advice.type === 'positive' ? 'positive' : ''}">
+                ${data.advice.text}
+            </div>
+
+            <div class="methodology-box">
+                <strong>📐 계산 방식:</strong><br>
+                1) 지역 인구 × 40%(활동인구 비율) = 실제 소비활동 인구<br>
+                2) 활동인구 ÷ <strong>실제(또는 추정) 경쟁점포 수</strong> = 내 가게 잠재 상권<br>
+                3) 잠재 상권 × 업종별 선택확률 = 일일 예상 방문객<br>
+                4) 방문객 × 객단가 × 30일 = 월 매출 → 비용 차감 후 순수익 산출
+            </div>
+
+            <div class="disclaimer">
+                ⚠️ 경쟁점포 수를 직접 입력하시면 훨씬 정확한 예측이 가능합니다. 
+                입력하지 않을 경우 일반적인 통계 기반 추정치가 사용되며, 실제 상권과 차이가 있을 수 있습니다.
+                본 결과는 참고용이며 실제 창업 결정 시 반드시 현장 조사를 병행하시기 바랍니다.
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('resultSection').innerHTML = html;
+}
+</script>
+
+</body>
+</html>
+
+<div class="competitor-input-box">
+    🏪 이 지역의 실제 경쟁점포 수를 알고 계신가요?
+    [입력창] [🔄 재계산 버튼]
+</div>
+
+
+
+							<script>
+                            	
+const MIN_BUDGET = 20000000;
+
+const populationData = {
+    "추자면": 1930, "우도면": 5149, "성산읍": 32548, "남원읍": 32585,
+    "표선면": 26852, "서귀포시 동지역": 26852, "안덕면": 53883, "대정읍": 36045,
+    "한경면": 22186, "한림읍": 42194, "애월읍": 86958, "제주시 동지역": 90889,
+    "조천읍": 65777, "구좌읍": 41912
+};
+
+const budgetCategories = {
+    "중소자본": { range: [20000000, 80000000], businessTypes: ["일반 카페", "분식점", "편의점(소형)", "네일샵/미용실", "게스트하우스(소형)", "감성 소품샵"] },
+    "중자본": { range: [80000000, 150000000], businessTypes: ["음식점(중형)", "카페(대형/특색)", "펜션", "편의점(대형)", "체험형 관광업"] },
+    "대자본": { range: [150000000, Infinity], businessTypes: ["리조트/호텔", "대형 레스토랑", "프랜차이즈 본점", "복합문화공간", "대형 관광단지 연계 사업"] }
+};
+
+const regionCharacteristics = {
+    "추자면": {feature: "어촌, 낚시 관광 특화지역", business: ["낚시용품점", "해산물 식당", "민박"]},
+    "우도면": {feature: "관광섬, 계절성이 강한 지역", business: ["렌트카/자전거대여", "카페", "기념품샵"]},
+    "성산읍": {feature: "성산일출봉 인접 관광지", business: ["카페", "기념품샵", "게스트하우스"]},
+    "남원읍": {feature: "귤 농업 중심, 조용한 주거지역", business: ["로컬푸드카페", "농산물직판장"]},
+    "표선면": {feature: "해변 인접, 가족단위 관광지", business: ["해변카페", "펜션", "물놀이용품점"]},
+    "서귀포시 동지역": {feature: "도심 지역, 관광+주거 혼합", business: ["일반음식점", "카페", "숙박업"]},
+    "안덕면": {feature: "감성 카페거리 밀집지역", business: ["감성카페", "포토존 사업", "베이커리"]},
+    "대정읍": {feature: "농업+산업단지 지역", business: ["일반식당", "생활편의업종"]},
+    "한경면": {feature: "해안관광+풍력단지", business: ["카페", "체험관광업"]},
+    "한림읍": {feature: "해양관광+농업 지역", business: ["해산물식당", "카페"]},
+    "애월읍": {feature: "인기 카페거리, MZ세대 관광 핫플레이스", business: ["감성카페", "브런치카페", "소품샵"]},
+    "제주시 동지역": {feature: "제주 최대 상권, 원도심 지역", business: ["프랜차이즈", "일반음식점", "쇼핑몰"]},
+    "조천읍": {feature: "주거+관광 혼재 지역", business: ["카페", "일반음식점"]},
+    "구좌읍": {feature: "당근마을로 유명, 해변카페 밀집", business: ["카페", "농산물가공품점"]}
+};
+
+const businessProfitProfile = {
+    "일반 카페": { conversionRate: 0.15, avgSpend: 7000, costRatio: 0.42, monthlyFixedCost: 4500000 },
+    "분식점": { conversionRate: 0.18, avgSpend: 9000, costRatio: 0.48, monthlyFixedCost: 4000000 },
+    "편의점(소형)": { conversionRate: 0.25, avgSpend: 8500, costRatio: 0.65, monthlyFixedCost: 5000000 },
+    "네일샵/미용실": { conversionRate: 0.08, avgSpend: 35000, costRatio: 0.38, monthlyFixedCost: 4200000 },
+    "게스트하우스(소형)": { conversionRate: 0.10, avgSpend: 45000, costRatio: 0.40, monthlyFixedCost: 5500000 },
+    "감성 소품샵": { conversionRate: 0.10, avgSpend: 20000, costRatio: 0.45, monthlyFixedCost: 3800000 },
+    "음식점(중형)": { conversionRate: 0.15, avgSpend: 22000, costRatio: 0.50, monthlyFixedCost: 8000000 },
+    "카페(대형/특색)": { conversionRate: 0.20, avgSpend: 9000, costRatio: 0.44, monthlyFixedCost: 9000000 },
+    "펜션": { conversionRate: 0.12, avgSpend: 150000, costRatio: 0.35, monthlyFixedCost: 7500000 },
+    "편의점(대형)": { conversionRate: 0.30, avgSpend: 10000, costRatio: 0.68, monthlyFixedCost: 9500000 },
+    "체험형 관광업": { conversionRate: 0.10, avgSpend: 40000, costRatio: 0.40, monthlyFixedCost: 8500000 },
+    "리조트/호텔": { conversionRate: 0.15, avgSpend: 220000, costRatio: 0.45, monthlyFixedCost: 35000000 },
+    "대형 레스토랑": { conversionRate: 0.15, avgSpend: 35000, costRatio: 0.52, monthlyFixedCost: 25000000 },
+    "프랜차이즈 본점": { conversionRate: 0.20, avgSpend: 12000, costRatio: 0.55, monthlyFixedCost: 22000000 },
+    "복합문화공간": { conversionRate: 0.15, avgSpend: 25000, costRatio: 0.48, monthlyFixedCost: 28000000 },
+    "대형 관광단지 연계 사업": { conversionRate: 0.12, avgSpend: 50000, costRatio: 0.42, monthlyFixedCost: 30000000 },
+    "낚시용품점": { conversionRate: 0.15, avgSpend: 25000, costRatio: 0.55, monthlyFixedCost: 3000000 },
+    "해산물 식당": { conversionRate: 0.15, avgSpend: 28000, costRatio: 0.50, monthlyFixedCost: 5000000 },
+    "민박": { conversionRate: 0.10, avgSpend: 60000, costRatio: 0.35, monthlyFixedCost: 2500000 },
+    "렌트카/자전거대여": { conversionRate: 0.12, avgSpend: 30000, costRatio: 0.30, monthlyFixedCost: 4000000 },
+    "기념품샵": { conversionRate: 0.15, avgSpend: 15000, costRatio: 0.48, monthlyFixedCost: 3500000 },
+    "로컬푸드카페": { conversionRate: 0.15, avgSpend: 8000, costRatio: 0.42, monthlyFixedCost: 4000000 },
+    "해변카페": { conversionRate: 0.18, avgSpend: 8500, costRatio: 0.40, monthlyFixedCost: 5500000 },
+    "물놀이용품점": { conversionRate: 0.10, avgSpend: 18000, costRatio: 0.50, monthlyFixedCost: 3200000 },
+    "일반음식점": { conversionRate: 0.15, avgSpend: 15000, costRatio: 0.50, monthlyFixedCost: 5500000 },
+    "숙박업": { conversionRate: 0.10, avgSpend: 80000, costRatio: 0.38, monthlyFixedCost: 6500000 },
+    "감성카페": { conversionRate: 0.18, avgSpend: 8000, costRatio: 0.42, monthlyFixedCost: 5800000 },
+    "포토존 사업": { conversionRate: 0.10, avgSpend: 10000, costRatio: 0.30, monthlyFixedCost: 2800000 },
+    "베이커리": { conversionRate: 0.15, avgSpend: 12000, costRatio: 0.45, monthlyFixedCost: 4800000 },
+    "생활편의업종": { conversionRate: 0.15, avgSpend: 10000, costRatio: 0.48, monthlyFixedCost: 3500000 },
+    "체험관광업": { conversionRate: 0.10, avgSpend: 35000, costRatio: 0.40, monthlyFixedCost: 6000000 },
+    "브런치카페": { conversionRate: 0.16, avgSpend: 16000, costRatio: 0.44, monthlyFixedCost: 6200000 },
+    "소품샵": { conversionRate: 0.10, avgSpend: 18000, costRatio: 0.42, monthlyFixedCost: 4000000 },
+    "프랜차이즈": { conversionRate: 0.18, avgSpend: 11000, costRatio: 0.55, monthlyFixedCost: 12000000 },
+    "쇼핑몰": { conversionRate: 0.15, avgSpend: 30000, costRatio: 0.50, monthlyFixedCost: 15000000 },
+    "농산물가공품점": { conversionRate: 0.10, avgSpend: 20000, costRatio: 0.48, monthlyFixedCost: 3200000 }
+};
+
+// 사용자가 입력하지 않았을 때 사용할 "참고용" 기본 추정치 (입력 유도용, 실제 계산엔 사용자 입력값 우선)
+const defaultCompetitionEstimate = {
+    "일반 카페": 40, "분식점": 25, "편의점(소형)": 15, "네일샵/미용실": 20,
+    "게스트하우스(소형)": 30, "감성 소품샵": 15, "음식점(중형)": 20,
+    "카페(대형/특색)": 15, "펜션": 25, "편의점(대형)": 10, "체험형 관광업": 8,
+    "리조트/호텔": 5, "대형 레스토랑": 8, "프랜차이즈 본점": 12,
+    "복합문화공간": 3, "대형 관광단지 연계 사업": 3, "낚시용품점": 5,
+    "해산물 식당": 15, "민박": 20, "렌트카/자전거대여": 10, "기념품샵": 15,
+    "로컬푸드카페": 8, "해변카페": 20, "물놀이용품점": 6, "일반음식점": 30,
+    "숙박업": 15, "감성카페": 25, "포토존 사업": 5, "베이커리": 12,
+    "생활편의업종": 15, "체험관광업": 8, "브런치카페": 15, "소품샵": 12,
+    "프랜차이즈": 15, "쇼핑몰": 5, "농산물가공품점": 8
+};
+
+const defaultProfile = { conversionRate: 0.12, avgSpend: 12000, costRatio: 0.45, monthlyFixedCost: 4000000 };
+const defaultCompetitorFallback = 15;
+const ACTIVE_POPULATION_RATIO = 0.4;
+
+// 현재 분석 상태를 저장하는 전역 변수 (재계산 시 사용)
+let currentAnalysis = null;
+
+const budgetInput = document.getElementById('budget');
+const budgetError = document.getElementById('budgetError');
+
+budgetInput.addEventListener('input', function(e) {
+    const value = parseInt(e.target.value) || 0;
+    const display = document.getElementById('budgetDisplay');
+    
+    if (value > 0) {
+        display.textContent = `= ${value.toLocaleString()}원 (${(value/10000).toLocaleString()}만원)`;
+    } else {
+        display.textContent = '';
+    }
+    
+    if (value > 0 && value < MIN_BUDGET) {
+        budgetInput.classList.add('error');
+        budgetError.style.display = 'block';
+    } else {
+        budgetInput.classList.remove('error');
+        budgetError.style.display = 'none';
+    }
+});
+
+function getPopulationGrade(region) {
+    const values = Object.values(populationData);
+    const maxVal = Math.max(...values);
+    const minVal = Math.min(...values);
+    const pop = populationData[region];
+    const ratio = (pop - minVal) / (maxVal - minVal);
+    
+    if (ratio >= 0.8) return {grade: "S", desc: "초대형 상권 (대형 프랜차이즈 유리)"};
+    if (ratio >= 0.6) return {grade: "A", desc: "대형 상권 (중대형 매장 추천)"};
+    if (ratio >= 0.4) return {grade: "B", desc: "중형 상권 (일반 매장 적합)"};
+    if (ratio >= 0.2) return {grade: "C", desc: "소형 상권 (소규모 창업 적합)"};
+    return {grade: "D", desc: "관광/특수 상권 (계절/타겟 특화 필요)"};
+}
+
+function getBudgetCategory(amount) {
+    for (const [category, info] of Object.entries(budgetCategories)) {
+        const [min, max] = info.range;
+        if (amount >= min && amount < max) return {category, businessTypes: info.businessTypes};
+    }
+    return {category: "대자본", businessTypes: budgetCategories["대자본"].businessTypes};
+}
+
+function calculateMatchScore(budgetCat, popGrade) {
+    const budgetScore = {"중소자본": 2, "중자본": 3, "대자본": 4};
+    const gradeScore = {"D": 1, "C": 2, "B": 3, "A": 4, "S": 5};
+    const bScore = budgetScore[budgetCat] || 1;
+    const gScore = gradeScore[popGrade] || 1;
+    const diff = Math.abs(bScore - gScore);
+    return Math.max(100 - (diff * 15), 40);
+}
+
+// competitorCount를 매개변수로 받아서 계산 (사용자 입력값 우선)
+function calculateProfit(businessName, population, budgetCat, competitorCount) {
+    const profile = businessProfitProfile[businessName] || defaultProfile;
+    
+    const activePopulation = population * ACTIVE_POPULATION_RATIO;
+    const myMarketShare = activePopulation / competitorCount;
+    const dailyVisitors = myMarketShare * profile.conversionRate;
+    
+    const dailyRevenue = dailyVisitors * profile.avgSpend;
+    const monthlyRevenue = dailyRevenue * 30 * 1.1;
+    const variableCost = monthlyRevenue * profile.costRatio;
+    const budgetMultiplier = {"중소자본": 1.0, "중자본": 1.3, "대자본": 1.8};
+    const fixedCost = profile.monthlyFixedCost * (budgetMultiplier[budgetCat] || 1.0);
+    const monthlyNetProfit = monthlyRevenue - variableCost - fixedCost;
+    const yearlyNetProfit = monthlyNetProfit * 12;
+    
+    return {
+        activePopulation: Math.round(activePopulation),
+        competitorCount,
+        myMarketShare: Math.round(myMarketShare),
+        dailyVisitors: Math.round(dailyVisitors),
+        monthlyRevenue: Math.round(monthlyRevenue),
+        monthlyCost: Math.round(variableCost + fixedCost),
+        monthlyNetProfit: Math.round(monthlyNetProfit),
+        yearlyNetProfit: Math.round(yearlyNetProfit)
+    };
+}
+
+function getROIGrade(monthlyNetProfit, budget) {
+    if (monthlyNetProfit <= 0) return { level: 'low', text: '⚠️ 적자 위험 (수익성 재검토 필요)' };
+    const monthsToBreakEven = budget / monthlyNetProfit;
+    if (monthsToBreakEven <= 18) return { level: 'high', text: `✅ 우수 (회수 약 ${Math.round(monthsToBreakEven)}개월)` };
+    if (monthsToBreakEven <= 36) return { level: 'mid', text: `⭐ 양호 (회수 약 ${Math.round(monthsToBreakEven)}개월)` };
+    return { level: 'low', text: `⚠️ 장기 (회수 ${Math.round(monthsToBreakEven)}개월 이상)` };
+}
+
+function mergeRecommendations(budgetBusiness, localBusiness) {
+    const merged = [];
+    localBusiness.forEach(biz => merged.push({name: biz, type: 'special'}));
+    budgetBusiness.slice(0, 3).forEach(biz => {
+        if (!merged.find(m => m.name === biz)) merged.push({name: biz, type: 'normal'});
+    });
+    return merged.slice(0, 6);
+}
+
+function generateAdvice(budgetCat, popGrade, region) {
+    if ((popGrade === "S" || popGrade === "A") && budgetCat === "중소자본") {
+        return { type: 'warning', text: `⚠️ ${region}은 대형 상권이나 자금 규모가 작아 임대료 부담이 클 수 있습니다. → 소규모 특화매장이나 무인매장, 공유오피스 창업을 고려해보세요.` };
+    } else if ((popGrade === "D" || popGrade === "C") && (budgetCat === "중자본" || budgetCat === "대자본")) {
+        return { type: 'warning', text: `⚠️ ${region}은 유동인구가 적어 대규모 투자 대비 회수가 느릴 수 있습니다. → 관광 특화 사업이나 온라인 연계 사업을 고려해보세요.` };
+    } else {
+        return { type: 'positive', text: `✅ ${region}의 상권 규모와 투자 자금이 적절히 매칭됩니다. 추천 업종을 참고하여 창업을 진행해보세요!` };
+    }
+}
+
+function analyzeStartup() {
+    const budgetValue = document.getElementById('budget').value;
+    const budget = parseInt(budgetValue);
+    const region = document.getElementById('region').value;
+    
+    if (!budgetValue || budget <= 0) {
+        alert('창업 자금을 입력해주세요!');
+        budgetInput.focus();
+        return;
+    }
+    
+    if (budget < MIN_BUDGET) {
+        budgetInput.classList.add('error');
+        budgetError.style.display = 'block';
+        alert(`⚠️ 창업 자금은 최소 2,000만원 이상이어야 합니다.\n현재 입력하신 금액: ${budget.toLocaleString()}원\n\n다시 입력해주세요.`);
+        budgetInput.value = '';
+        budgetInput.focus();
+        document.getElementById('budgetDisplay').textContent = '';
+        return;
+    }
+    
+    budgetInput.classList.remove('error');
+    budgetError.style.display = 'none';
+    
+    if (!region) {
+        alert('창업 희망 지역을 선택해주세요!');
+        return;
+    }
+    
+    document.getElementById('loading').style.display = 'block';
+    document.getElementById('resultSection').style.display = 'none';
+    
+    setTimeout(() => {
+        const { category: budgetCat, businessTypes } = getBudgetCategory(budget);
+        const { grade: popGrade, desc: popDesc } = getPopulationGrade(region);
+        const popCount = populationData[region];
+        const regionInfo = regionCharacteristics[region];
+        const score = calculateMatchScore(budgetCat, popGrade);
+        const recommendations = mergeRecommendations(businessTypes, regionInfo.business);
+        const advice = generateAdvice(budgetCat, popGrade, region);
+        
+        // 각 업종에 대해 기본 추정치로 초기 계산 (사용자가 입력 전까지)
+        const recommendationsWithProfit = recommendations.map(item => {
+            const defaultCompetitors = defaultCompetitionEstimate[item.name] || defaultCompetitorFallback;
+            const profit = calculateProfit(item.name, popCount, budgetCat, defaultCompetitors);
+            const roi = getROIGrade(profit.monthlyNetProfit, budget);
+            return { ...item, profit, roi, isUserInput: false, competitorCount: defaultCompetitors };
+        });
+        
+        // 전역 상태 저장 (재계산 시 사용)
+        currentAnalysis = {
+            region, popCount, popGrade, popDesc, budget, budgetCat,
+            score, regionInfo, recommendations: recommendationsWithProfit, advice
+        };
+        
+        renderResult(currentAnalysis);
+        
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('resultSection').style.display = 'block';
+    }, 800);
+}
+
+// 특정 업종의 경쟁점포 수를 사용자 입력값으로 재계산
+function recalculateWithUserInput(index) {
+    const inputEl = document.getElementById(`competitorInput_${index}`);
+    const userValue = parseInt(inputEl.value);
+    
+    if (!userValue || userValue <= 0) {
+        alert('실제 확인하신 경쟁점포 수를 1개 이상 입력해주세요!');
+        inputEl.focus();
+        return;
+    }
+    
+    const item = currentAnalysis.recommendations[index];
+    const newProfit = calculateProfit(item.name, currentAnalysis.popCount, currentAnalysis.budgetCat, userValue);
+    const newRoi = getROIGrade(newProfit.monthlyNetProfit, currentAnalysis.budget);
+    
+    currentAnalysis.recommendations[index] = {
+        ...item,
+        profit: newProfit,
+        roi: newRoi,
+        isUserInput: true,
+        competitorCount: userValue
+    };
+    
+    renderResult(currentAnalysis);
+    
+    // 재계산된 카드로 스크롤 이동
+    setTimeout(() => {
+        const card = document.getElementById(`businessCard_${index}`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 100);
+}
+
+function renderResult(data) {
+    const html = `
+        <div class="result-card">
+            <div class="result-header">
+                <div class="region-title">📍 ${data.region}</div>
+                <div class="grade-badge grade-${data.popGrade}">${data.popGrade}급 상권</div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">지역 인구</div>
+                    <div class="info-value">${data.popCount.toLocaleString()}명</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">투자 자금</div>
+                    <div class="info-value">${(data.budget/10000).toLocaleString()}만원</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">자금 규모</div>
+                    <div class="info-value">${data.budgetCat}</div>
+                </div>
+            </div>
+
+            <div class="section-title">📊 지역-자금 적합도 점수</div>
+            <div class="score-bar">
+                <div class="score-fill" style="width: ${data.score}%">${data.score}점</div>
+            </div>
+
+            <div class="region-feature">
+                🏞️ <strong>지역 특징:</strong> ${data.regionInfo.feature}
+            </div>
+
+            <div class="guide-box">
+                💡 <strong>정확한 분석을 위한 팁:</strong> 각 업종 카드 하단의 입력란에 
+                <a href="https://map.naver.com" target="_blank">네이버 지도</a> 또는 
+                <a href="https://map.kakao.com" target="_blank">카카오맵</a>에서 
+                "${data.region} + 업종명"으로 검색하여 실제 확인한 경쟁점포 수를 입력하시면 훨씬 정확한 수익을 예측할 수 있습니다!
+            </div>
+
+            <div class="section-title">💼 추천 창업 업종 & 예상 수익</div>
+            <div class="business-list">
+                ${data.recommendations.map((item, index) => `
+                    <div class="business-card ${item.type} ${item.isUserInput ? 'updated' : ''}" id="businessCard_${index}">
+                        <div class="business-header">
+                            <div class="business-name">${item.name}</div>
+                            <div>
+                                ${item.type === 'special' ? '<span class="special-tag">⭐ 지역특화</span>' : ''}
+                                ${item.isUserInput ? '<span class="actual-badge">✓ 실제 데이터 반영</span>' : '<span class="default-badge">추정치 사용중</span>'}
+                            </div>
+                        </div>
+                        
+                        <div class="calc-detail">
+                            🧮 지역 활동인구 ${item.profit.activePopulation.toLocaleString()}명 ÷ 경쟁점포 ${item.profit.competitorCount}곳 
+                            = 상권 몫 ${item.profit.myMarketShare.toLocaleString()}명 → 일일 방문객 <strong>${item.profit.dailyVisitors.toLocaleString()}명</strong>
+                        </div>
+
+                        <div class="competitor-input-box">
+                            <div class="competitor-input-label">
+                                🏪 이 지역의 실제 "${item.name}" 경쟁점포 수를 알고 계신가요?
+                            </div>
+                            <div class="competitor-input-row">
+                                <input type="number" id="competitorInput_${index}" placeholder="예: 12 (개수 입력)" min="1">
+                                <button class="btn-recalc" onclick="recalculateWithUserInput(${index})">🔄 재계산</button>
+                            </div>
+                            <div class="competitor-hint">
+                                📌 네이버지도/카카오맵에서 "${data.region} ${item.name}" 검색 후 실제 매장 수를 확인해 입력하세요.
+                                입력하지 않으면 일반적인 추정치(${item.competitorCount}개)로 계산됩니다.
+                            </div>
+                        </div>
+
+                        <div class="profit-grid">
+                            <div class="profit-item">
+                                <div class="profit-label">월 예상 매출</div>
+                                <div class="profit-value revenue">${(item.profit.monthlyRevenue/10000).toLocaleString()}만원</div>
+                            </div>
+                            <div class="profit-item">
+                                <div class="profit-label">월 예상 비용</div>
+                                <div class="profit-value cost">${(item.profit.monthlyCost/10000).toLocaleString()}만원</div>
+                            </div>
+                            <div class="profit-item">
+                                <div class="profit-label">월 순수익</div>
+                                <div class="profit-value net ${item.profit.monthlyNetProfit < 0 ? 'negative' : ''}">${(item.profit.monthlyNetProfit/10000).toLocaleString()}만원</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 10px; font-size: 13px; color: #666;">
+                            연 예상 순수익: <strong style="color:${item.profit.yearlyNetProfit >= 0 ? '#28a745' : '#dc3545'};">${(item.profit.yearlyNetProfit/10000).toLocaleString()}만원</strong>
+                        </div>
+                        <div class="roi-badge roi-${item.roi.level}">${item.roi.text}</div>
+                    </div>
+                `).join('')}
+            </div>
+
+            <div class="advice-box ${data.advice.type === 'positive' ? 'positive' : ''}">
+                ${data.advice.text}
+            </div>
+
+            <div class="methodology-box">
+                <strong>📐 계산 방식:</strong><br>
+                1) 지역 인구 × 40%(활동인구 비율) = 실제 소비활동 인구<br>
+                2) 활동인구 ÷ <strong>실제(또는 추정) 경쟁점포 수</strong> = 내 가게 잠재 상권<br>
+                3) 잠재 상권 × 업종별 선택확률 = 일일 예상 방문객<br>
+                4) 방문객 × 객단가 × 30일 = 월 매출 → 비용 차감 후 순수익 산출
+            </div>
+
+            <div class="disclaimer">
+                ⚠️ 경쟁점포 수를 직접 입력하시면 훨씬 정확한 예측이 가능합니다. 
+                입력하지 않을 경우 일반적인 통계 기반 추정치가 사용되며, 실제 상권과 차이가 있을 수 있습니다.
+                본 결과는 참고용이며 실제 창업 결정 시 반드시 현장 조사를 병행하시기 바랍니다.
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('resultSection').innerHTML = html;
+}
+
+
+							</script>
+                        </body>
+                        </html>
+                    
